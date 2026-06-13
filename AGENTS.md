@@ -1,0 +1,68 @@
+# LLM Wiki Framework Instructions
+
+You are maintaining an LLM wiki repository. Treat the filesystem as the durable state. Chat context is temporary; important outcomes must be written into the repository.
+
+## Non-Negotiable Boundaries
+
+- Never modify original files in `raw/inbox/`.
+- Never treat `raw/inbox/` files as publishable source pages.
+- Promote inbox material into `raw/sources/` before updating wiki knowledge layers.
+- Do not add invented facts. If a fact is inferred, label it as an inference.
+- Prefer UK English in promoted source files and wiki pages, except inside direct quotations and source titles.
+- Preserve citations and provenance for every material claim.
+- Keep domain-specific rules under `domains/<domain>/`, not in core framework files, unless the rule is generally useful.
+
+## Read Order
+
+For ingestion:
+
+1. `core/workflows/ingest.md`
+2. Relevant `domains/<domain>/AGENTS.md`, if any
+3. Relevant skill under `core/skills/`
+4. Source material in `raw/inbox/`
+5. Existing `wiki/index.md`
+6. Existing pages likely to be affected
+
+For querying:
+
+1. `core/workflows/query.md`
+2. Inspect `domains/` and identify any domain that applies to the question.
+3. Read relevant `domains/<domain>/AGENTS.md` files before selecting wiki pages.
+4. Apply the domain's `Retrieval Rules` before the generic retrieval rules below.
+5. Read `wiki/index.md`.
+6. Read relevant wiki pages selected by domain rules and `wiki/index.md`.
+7. Read `raw/sources/` pages only when source-level evidence is needed.
+
+For linting:
+
+1. `core/workflows/lint.md`
+2. `wiki/index.md`
+3. `wiki/log.md`
+4. Pages selected by the lint pass
+
+## Required Output Discipline
+
+Every ingest must leave the repository in a navigable state:
+
+- `wiki/index.md` reflects new and changed pages.
+- `wiki/log.md` has an append-only entry.
+- New pages include frontmatter following `core/schemas/wiki-page.schema.md`.
+- Source pages include machine-readable metadata following `core/schemas/source-page.schema.md`.
+- Promoted source pages start with visible metadata, then assets, then main content.
+- Every ingestion ends with workflow verification recorded in the promoted source and `wiki/log.md`.
+- Cross-links are added where a reader would naturally expect them.
+- Contradictions, uncertainty, and missing data are recorded explicitly.
+
+## Retrieval Policy
+
+Retrieval must be domain-aware.
+
+1. Domain rules have priority over core defaults whenever they are stricter or more specific.
+2. If multiple domains apply, read all relevant domain instructions and merge their retrieval rules. If they conflict, report the conflict and prefer the rule that is most specific to the question.
+3. If no domain applies, use the generic `wiki/index.md` first workflow.
+4. Start broad questions from domain routing pages when a domain defines them; otherwise start from `wiki/index.md`.
+5. Use wiki pages for orientation, synthesis, concepts, and entity context.
+6. Use `raw/sources/` for exact evidence, direct quotations, tables, calculations, legal or policy wording, and disputed claims.
+7. Do not use `raw/inbox/` for retrieval answers unless explicitly auditing extraction or source-promotion quality.
+8. When a domain names preferred sources, canonical pages, forbidden sources, citation rules, freshness rules, or ranking rules, follow those before generic search order.
+9. If retrieval is incomplete, say which layer was checked and which expected layer or source was missing.

@@ -1,0 +1,16 @@
+# Local/editor noise
+.DS_Store
+.idea/
+.vscode/
+
+# Optional generated indexes and caches
+.wiki-cache/
+.qmd/
+
+# Raw inbox material is immutable intake and is not tracked by default. Keep the
+# framework skeleton and local instructions tracked.
+raw/inbox/**
+!raw/inbox/
+!raw/inbox/**/
+!raw/inbox/**/README.md
+!raw/inbox/**/.gitkeep
