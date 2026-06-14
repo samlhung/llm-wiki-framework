@@ -96,6 +96,8 @@ The recommended split is:
 - a Java + PostgreSQL web app syncs, indexes, retrieves, and serves the repo;
 - simple no-tool AI models receive prepared retrieval context from the Java app.
 
+The retrieval stack is designed to run locally, meaning on the local machine or an internal/on-premises network rather than through a cloud agent provider. The embedding model, reranker, and answer model are reached over `localhost` or internal-network endpoints, and no content, query, or embedding leaves the network.
+
 For larger repositories, the Java app should use QMD-style retrieval: domain routing, query expansion into lexical and semantic subqueries, parallel full-text and vector search, Reciprocal Rank Fusion, reranking, linked-page expansion, and final context packing before calling the model API.
 
 The ingestion workflow should optimise the repository for that retrieval layer. Every promoted source, wiki page, domain rule, link, claim, and query page should make it easier for Java + PostgreSQL to retrieve precise context with embeddings and full-text search before calling a simple model.

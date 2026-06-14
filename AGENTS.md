@@ -11,7 +11,7 @@ You are maintaining an LLM wiki repository. Treat the filesystem as the durable 
 - Prefer UK English in promoted source files and wiki pages, except inside direct quotations and source titles.
 - Preserve citations and provenance for every material claim.
 - Keep domain-specific rules under `domains/<domain>/`, not in core framework files, unless the rule is generally useful.
-- Maximise downstream retrieval quality during ingestion. The runtime app may only have Java/PostgreSQL retrieval plus a simple no-tool model, so wiki pages must carry the structure, links, aliases, and evidence paths needed for strong results.
+- Maximise downstream retrieval quality during ingestion. The runtime app may only have Java/PostgreSQL retrieval plus a simple no-tool model running locally (on the local machine or an internal/on-premises network, not a cloud agent provider), so wiki pages must carry the structure, links, aliases, and evidence paths needed for strong results.
 - Choose the correct wiki mode. Use `semantic-heavy` by default, and use specialised modes when material is identifier-heavy, temporal-heavy, evidence-heavy, decision-heavy, procedural-heavy, reference-heavy, narrative-heavy, quantitative-heavy, or visual-heavy.
 - For procedural material, preserve ordered steps and exact tokens. Do not omit, invent, reorder, or silently merge steps. Surface conflicts for review.
 
