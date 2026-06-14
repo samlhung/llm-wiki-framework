@@ -31,8 +31,10 @@ The promoted source must be a human-readable, publish-like information page. It 
 13. List every asset used in the page before the main content, with descriptions and source context.
 14. Write the main content as a polished wiki/reference page using subject-specific headings.
 15. Keep workflow notes, extraction-debug notes, and verification details out of the main content.
-16. Record any ambiguity, illegible content, failed extraction, or quality concern in workflow verification, not as narrative clutter in the main content.
-17. Complete the workflow verification section before considering the promotion finished.
+16. Inspect the source heading hierarchy. Rewrite, split, merge, or rearrange headings when it improves publish quality and retrieval, as long as all information remains faithful.
+17. Preserve exact headings or labels when they are token-sensitive identifiers, commands, UI labels, policy clauses, legal clauses, API names, error messages, or procedural step labels.
+18. Record any ambiguity, illegible content, failed extraction, or quality concern in workflow verification, not as narrative clutter in the main content.
+19. Complete the workflow verification section before considering the promotion finished.
 
 ## Procedure
 
@@ -42,11 +44,12 @@ The promoted source must be a human-readable, publish-like information page. It 
 4. Add a visible `Metadata` section immediately after the title.
 5. Add an `Assets` section immediately after metadata, before main content.
 6. Produce the publish-quality main content.
-7. Integrate tables, figures, links, quotations, and mathematical expressions where they naturally belong in the content.
-8. Rename and reference promoted assets.
-9. Check links, tables, calculations, and ambiguity.
-10. Fill the workflow verification section.
-11. Do a final source-to-promotion consistency pass.
+7. Transform headings and page structure for readability and retrieval while preserving all source information.
+8. Integrate tables, figures, links, quotations, and mathematical expressions where they naturally belong in the content.
+9. Rename and reference promoted assets.
+10. Check links, tables, calculations, heading transformations, and ambiguity.
+11. Fill the workflow verification section.
+12. Do a final source-to-promotion consistency pass.
 
 ## Refusal Conditions
 
@@ -60,4 +63,5 @@ Do not promote a source as `reviewed` or `verified` if:
 - metadata required by the source is missing without explanation;
 - workflow verification has not been completed;
 - the main content reads like a dump, extraction log, agent note, or workflow report;
+- headings were rearranged in a way that drops information, changes procedural order, detaches caveats, or weakens source meaning;
 - the rewrite contains unsupported additions.

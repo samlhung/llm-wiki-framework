@@ -60,6 +60,7 @@ Write the publish-quality page content here using subject-specific headings. Inc
 | Metadata captured | Not checked |  |
 | Assets inventoried and promoted | Not checked |  |
 | Faithful rewrite completed | Not checked |  |
+| Heading structure inspected and faithfully transformed | Not checked |  |
 | UK English pass completed | Not checked |  |
 | Spelling and grammar checked | Not checked |  |
 | Links checked or explicitly marked unchecked | Not checked |  |

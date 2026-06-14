@@ -47,17 +47,35 @@ Use this skill as the final step of ingestion.
 15. Mathematical notation and calculations were checked or marked not applicable.
 16. Links were checked or explicitly marked unchecked with a reason.
 17. Ambiguity, illegible content, extraction issues, and unresolved quality problems are recorded.
-18. Wiki layers were updated where applicable.
-19. `wiki/index.md` was updated.
-20. `wiki/log.md` was updated.
-21. Domain-specific rules were applied where relevant.
+18. Source headings were inspected and transformed faithfully where useful.
+19. Heading transformations preserved information, caveats, citations, assets, chronology, and procedural order where applicable.
+20. Wiki layers were updated where applicable.
+21. Retrieval optimisation was completed for lexical search, semantic search, RRF fusion, reranking, linked-page expansion, and source-evidence expansion.
+22. Aliases, acronyms, identifiers, synonyms, and likely user search terms were added where useful.
+23. Page sections are chunkable and contain enough context to be useful when retrieved alone.
+24. `wiki/queries` was updated when reusable Q&A was found.
+25. The selected primary `wiki_mode` and any `secondary_modes` are declared and followed.
+26. Cross-cutting metadata is present: freshness, confidence, source priority, applicability, review status, retrieval terms, semantic summary, supersession, and evidence requirement.
+27. Identifier-heavy pages preserve exact tokens, commands, labels, IDs, and procedure names.
+28. Temporal-heavy pages distinguish current, historical, and superseded material.
+29. Evidence-heavy pages cite material claims and mark disputed, inferred, or incomplete evidence.
+30. Quantitative-heavy pages preserve units, formulas, assumptions, table lineage, and calculation checks.
+31. Visual-heavy pages include asset descriptions, display links, and figure-to-text context.
+32. Procedural steps preserve source order, prerequisites, warnings, validation, rollback, and expected outcomes.
+33. Conflicting procedural steps from multiple sources are surfaced for review instead of merged.
+34. Domain-specific retrieval rules were applied or updated where relevant.
+35. `wiki/index.md` was updated.
+36. `wiki/log.md` was updated.
 
 ## Procedure
 
 1. Read the promoted source metadata, assets section, main content, quality sections, and workflow verification section.
 2. Compare the promoted source against the inbox material and promoted assets.
-3. Check relevant wiki page updates, `wiki/index.md`, and `wiki/log.md`.
-4. Apply relevant domain rules.
-5. Fill each workflow verification row with `Passed`, `Failed`, or `Not applicable`, plus a short note.
-6. Update source metadata with the final verification status.
-7. Append or update the related `wiki/log.md` entry with the verification result.
+3. Compare the source heading hierarchy with the promoted heading structure and confirm transformation preserved all information.
+4. Check relevant wiki page updates, `wiki/index.md`, and `wiki/log.md`.
+5. Apply relevant domain rules.
+6. Simulate retrieval quality with likely lexical queries, semantic queries, linked-page expansion, and source-evidence lookup.
+7. For procedural material, compare the wiki page against the promoted source and confirm no step was missed, invented, reordered, or silently merged with a conflicting source.
+8. Fill each workflow verification row with `Passed`, `Failed`, or `Not applicable`, plus a short note.
+9. Update source metadata with the final verification status.
+10. Append or update the related `wiki/log.md` entry with the verification result.

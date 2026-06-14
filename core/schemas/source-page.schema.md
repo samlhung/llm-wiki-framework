@@ -55,6 +55,9 @@ Required qualities:
 
 - preserve all information from the source;
 - use clear headings that match the subject, not generic workflow labels;
+- inspect the source heading hierarchy and transform headings only when the result remains faithful;
+- allow heading rewrite, merge, split, or rearrangement for publish quality and retrieval when no information is lost;
+- preserve exact headings or labels when they are identifiers, commands, UI labels, legal or policy clauses, API names, error messages, or procedural step labels;
 - include tables, figures, mathematical expressions, links, quotations, and citations where they naturally belong;
 - keep source meaning intact while improving readability and correctness;
 - use UK English except inside direct quotations, names, identifiers, code, and source titles;
@@ -102,6 +105,7 @@ The `## Workflow Verification` section is a final audit appendix. It must record
 - metadata captured;
 - assets inventoried and promoted;
 - faithful rewrite completed;
+- heading structure inspected and faithfully transformed;
 - UK English pass completed;
 - spelling and grammar checked;
 - links checked or explicitly marked unchecked;

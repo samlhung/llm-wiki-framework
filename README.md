@@ -49,12 +49,31 @@ Every promoted Markdown or HTML source starts with metadata, then an assets inve
 
 `core/` contains the reusable framework: workflows, skills, schemas, and templates.
 
+## Wiki Modes
+
+The framework supports these ingestion modes:
+
+- `semantic-heavy`: the default mode for concepts, research, analysis, narrative material, and synthesis.
+- `identifier-heavy`: for procedural documentation, runbooks, API references, configuration guides, policy/legal text, commands, IDs, error codes, endpoint names, product labels, and other token-sensitive material.
+- `temporal-heavy`: for timelines, incidents, release histories, regulations, project history, events, and supersession-sensitive material.
+- `evidence-heavy`: for legal, compliance, finance, medicine, due diligence, audit, and other claim-by-claim provenance material.
+- `decision-heavy`: for architecture decisions, business decisions, product trade-offs, and policy choices.
+- `procedural-heavy`: for solutions, runbooks, ordered steps, troubleshooting flows, recipes, checklists, and operational instructions.
+- `reference-heavy`: for APIs, schemas, taxonomies, catalogues, configuration keys, compatibility matrices, and lookup material.
+- `narrative-heavy`: for books, interviews, transcripts, histories, meetings, and interpretation-sensitive sources.
+- `quantitative-heavy`: for spreadsheets, KPIs, scientific data, financial reports, tables, charts, formulas, and calculations.
+- `visual-heavy`: for diagrams, screenshots, slide decks, maps, architecture drawings, and figure-led sources.
+
+For procedural material, ingestion must preserve source step order, prerequisites, warnings, commands, validation, rollback, and expected outcomes. If multiple sources conflict, the conflict must be surfaced for review instead of silently merged into one procedure.
+
+Every wiki page includes cross-cutting retrieval metadata: freshness, confidence, source priority, applicability, supersession links, review status, retrieval terms, semantic summary, and whether exact source evidence is required.
+
 ## Canonical Flow
 
 1. Acquire or extract original material into `raw/inbox/<type>/` using a core intake skill when useful.
 2. Add related captured assets to `raw/inbox/assets/<main-material-name>/`.
 3. Run `core/skills/source-faithful-rewrite` to promote the material into `raw/sources/`.
-4. Run `core/skills/wiki-layer-ingest` to update the wiki layers from the promoted source.
+4. Run `core/skills/wiki-layer-ingest` to update the wiki layers from the promoted source, with retrieval quality as an explicit target.
 5. Update `wiki/index.md` and append to `wiki/log.md`.
 6. Complete ingestion verification and record the result in the promoted source and `wiki/log.md`.
 7. Periodically run `core/skills/wiki-lint` to catch drift, stale claims, weak citations, missing pages, and orphaned knowledge.
@@ -66,6 +85,30 @@ Core intake skills include:
 - `extract-pdf` for extracting PDFs.
 - `extract-spreadsheet` for extracting Excel or other spreadsheet files.
 - `extract-presentation` for extracting PowerPoint or other slide decks.
+
+## App Integration Model
+
+This repository is not tied to VS Code, Codex, or any editor. It is a portable filesystem and Git contract.
+
+The recommended split is:
+
+- authoring agents with tools build and maintain the repo;
+- a Java + PostgreSQL web app syncs, indexes, retrieves, and serves the repo;
+- simple no-tool AI models receive prepared retrieval context from the Java app.
+
+For larger repositories, the Java app should use QMD-style retrieval: domain routing, query expansion into lexical and semantic subqueries, parallel full-text and vector search, Reciprocal Rank Fusion, reranking, linked-page expansion, and final context packing before calling the model API.
+
+The ingestion workflow should optimise the repository for that retrieval layer. Every promoted source, wiki page, domain rule, link, claim, and query page should make it easier for Java + PostgreSQL to retrieve precise context with embeddings and full-text search before calling a simple model.
+
+Because the retrieval layer may not have tools, ingestion must maximise retrieval quality up front: clear snippets, aliases, exact terms, semantic descriptions, source-evidence links, chunkable headings, domain routing rules, and reusable `wiki/queries`.
+
+The retrieval app should store searchable source and wiki content in PostgreSQL, while keeping display assets addressable in the filesystem or object storage. Asset paths and wiki links must be parsed and indexed so interlinks render correctly in the web app.
+
+Any retrieval-to-agent optimisation loop must be finite. It should have bounded attempts, clear stop states, and a `NO_RESULT` outcome when the app cannot find enough evidence or cannot improve the result.
+
+The retrieval app can also optimise future ingestion by finding duplicate sources, related wiki pages, relevant domain rules, stale claims, and candidate `wiki/queries` updates before an authoring agent edits the repository.
+
+See `docs/integrations/java-postgresql-retrieval.md`.
 
 ## Important Naming Note
 
